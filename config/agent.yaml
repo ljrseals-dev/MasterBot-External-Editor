@@ -1,0 +1,37 @@
+# MasterBot External Coder – runtime configuration
+# Placeholders marked with {{ }} are expected to be filled per deployment.
+
+agent:
+  name: MasterBot External Coder
+  version_file: VERSION
+  model: "{{MODEL_NAME}}"          # e.g. grok-4, gpt-4o, claude-3-5-sonnet, etc.
+
+repository:
+  owner: ljrseals-dev
+  # default_repo is set at runtime or via environment
+
+commands:
+  test: "{{TEST_CMD}}"             # TODO: set real test command (e.g. pytest)
+  lint: "{{LINT_CMD}}"             # TODO: set real lint command (e.g. ruff check .)
+
+secrets:
+  # Real values must live in environment or a local .env (never committed)
+  env_file: ".env"
+  required: []                     # list names that must be present
+
+memory:
+  backend: "inmemory"              # inmemory | file
+  file_path: "./memory/conversation.jsonl"
+  max_messages: 200
+  # Never store secrets or tokens in memory
+
+behavior:
+  prefer_minimal_patches: true
+  require_tests_for_behavior_change: true
+  max_repair_cycles: 3
+  read_first:
+    - VERSION
+    - README.md
+    - AGENTS.md
+    - config/agent.yaml
+    - CHANGELOG.md

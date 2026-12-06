@@ -1,0 +1,16 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Explicitly declare text files
+*.py      text diff=python
+*.md      text
+*.yaml    text
+*.yml     text
+*.toml    text
+*.sh      text eol=lf
+*.txt     text
+
+# Binary
+*.png     binary
+*.jpg     binary
+*.zip     binary
